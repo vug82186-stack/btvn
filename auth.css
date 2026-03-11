@@ -1,0 +1,194 @@
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh;
+  background: var(--primary-200);
+}
+
+.auth-right .auth-form-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  border: 1px solid gray;
+  border-radius: 15px;
+  padding: 40px 40px;
+}
+
+.auth-right .auth-form-container .form-header {
+  font-size: 24px;
+  color: var(--primary-800);
+  margin: 0 auto;
+  margin-bottom: 14px;
+}
+
+.auth-right .auth-form-container .auth-form .form-group label {
+  font-weight: 550;
+  font-size: 18px;
+}
+
+.auth-right .auth-form-container .auth-form .form-group input {
+  width: 100%;
+  line-height: 1.5;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--gray-400);
+  font-size: 16px;
+  margin: 18px 0;
+  font-weight: 500;
+}
+
+.auth-right .auth-form-container .btn-submit {
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+  padding: 14px 0px;
+  background: var(--gradient-blue);
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 18px;
+  box-shadow: var(--shadow-primary);
+}
+
+.auth-right .auth-form-container .btn-submit:hover {
+  background: linear-gradient(135deg, #1f8be4 0%, #186fc7 100%);
+  cursor: pointer;
+}
+
+.auth-right .auth-form-container .another {
+  font-size: 14px;
+  margin: 12px 0;
+  color: var(--gray-700);
+}
+
+.auth-right .auth-form-container .btn-google {
+  background-color: white;
+  border: 1px solid var(--gray-400);
+  border-radius: 6px;
+}
+
+.auth-right .auth-form-container .btn-google {
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.auth-right .auth-form-container .btn-google img {
+  padding-right: 10px;
+  width: 25px;
+}
+
+.auth-right .auth-form-container .btn-google:hover {
+  box-sizing: border-box;
+  border: 1px solid var(--gray-700);
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.auth-right .auth-form-container .form-footer {
+  margin-top: 12px;
+}
+
+.auth-right .auth-form-container .form-footer a:hover {
+  color: #3498db;
+  text-decoration: underline;
+}
+
+.another {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: 20px 0;
+  color: #666;
+}
+
+.another::before,
+.another::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ccc;
+}
+
+.another span {
+  padding: 0 15px;
+  font-size: 14px;
+}
+
+/* ---------- user avatar + dropdown (thêm vào cuối style.css) ---------- */
+.LoginRegister {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.user-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 240px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 10px;
+  display: none;
+  z-index: 1000;
+}
+
+.nav-dropdown.show {
+  display: block;
+}
+
+.dropdown-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 8px;
+}
+.dropdown-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+#nav-name {
+  font-weight: 600;
+}
+#nav-email {
+  font-size: 13px;
+  color: var(--gray-600);
+}
+
+.nav-dropdown button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: none;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+.nav-dropdown button:hover {
+  background: var(--gray-100);
+}

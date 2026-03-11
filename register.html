@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng ký</title>
+    <link rel="stylesheet" href="auth.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js" type="module"></script>
+    <script src="utils.js" type="module"></script>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-right">
+        <div class="auth-form-container">
+          <div id="register-form">
+            <div class="form-header">
+              <h2>Tạo tài khoản mới</h2>
+            </div>
+
+            <form class="auth-form">
+              <div class="form-group">
+                <label for="name">Họ và tên</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Nhập họ và tên đầy đủ"
+                  required
+                  autocomplete="name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Nhập email của bạn"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="phone">Số điện thoại</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="Nhập số điện thoại liên lạc"
+                  required
+                  autocomplete="tel"
+                  pattern="[0-9]{10}"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <div class="password-input">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Tối thiểu 8 ký tự"
+                    required
+                    autocomplete="new-password"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="confirm-password">Xác nhận mật khẩu</label>
+                <div class="password-input">
+                  <input
+                    type="password"
+                    id="confirm-password"
+                    name="confirm-password"
+                    placeholder="Nhập lại mật khẩu"
+                    required
+                    autocomplete="new-password"
+                  />
+                </div>
+              </div>
+              <button type="submit" class="btn-submit">
+                Đăng ký tài khoản
+              </button>
+
+              <div class="form-footer">
+                <p>
+                  Đã có tài khoản?
+                  <a href="login.html" class="link-login">Đăng nhập ngay</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

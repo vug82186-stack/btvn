@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Đăng nhập</title>
+    <link rel="stylesheet" href="auth.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="auth.js" type="module"></script>
+    <script src="utils.js" type="module"></script>
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-right">
+        <div class="auth-form-container">
+          <div id="login-form">
+            <div class="form-header">
+              <h2>Đăng nhập</h2>
+            </div>
+            <form class="auth-form">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Nhập email của bạn"
+                  required
+                  autocomplete="username"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="password">Mật khẩu</label>
+                <div class="password-input-wrapper">
+                  <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Mật khẩu"
+                    required
+                    autocomplete="current-password"
+                  />
+                </div>
+              </div>
+
+              <button type="submit" class="btn-submit">Đăng nhập</button>
+              <div class="another">
+                <span>Hoặc đăng nhập bằng</span>
+              </div>
+              <div class="social-login">
+                <button type="button" class="btn-google" id="btn-google-login">
+                  <img src="google-logo.png" alt="" />
+                  <span class="text">Google</span>
+                </button>
+              </div>
+              <div class="form-footer">
+                <p>
+                  Chưa có tài khoản?
+                  <a href="register.html" class="link-login">Đăng ký ngay</a>
+                </p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

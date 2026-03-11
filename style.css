@@ -1,0 +1,503 @@
+/* Dùng chung cho toàn bộ trang web */
+
+@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* ==================== MÀU CHỦ ĐẠO - XANH DƯƠNG ==================== */
+  /* Bảng màu xanh dương chính cho trang web tra cứu điểm thi */
+  --primary-50: #e3f2fd; /* Xanh dương siêu nhạt - dùng cho nền hover, nền phụ */
+  --primary-100: #bbdefb; /* Xanh dương rất nhạt - nền card phụ, badge nhẹ */
+  --primary-200: #90caf9; /* Xanh dương nhạt - nền active, highlight nhẹ */
+  --primary-300: #64b5f6; /* Xanh dương nhạt vừa - viền, icon phụ */
+  --primary-400: #42a5f5; /* Xanh dương trung bình - button secondary */
+  --primary-500: #2196f3; /* Xanh dương chính - button primary, link, logo */
+  --primary-600: #1e88e5; /* Xanh dương đậm - hover primary button */
+  --primary-700: #1976d2; /* Xanh dương đậm hơn - active state */
+  --primary-800: #1565c0; /* Xanh dương rất đậm - header, footer */
+  --primary-900: #0d47a1; /* Xanh dương tối - text đậm, tiêu đề quan trọng */
+
+  /* ==================== MÀU NỀN & XÁM (NEUTRAL) ==================== */
+  /* Hệ thống màu trắng xám cho nền và text */
+  --white: #ffffff; /* Trắng thuần - nền chính của trang */
+  --gray-50: #fafafa; /* Xám siêu nhạt - nền tổng thể, background page */
+  --gray-100: #f5f5f5; /* Xám rất nhạt - nền card, panel */
+  --gray-200: #eeeeee; /* Xám nhạt - divider, border nhẹ */
+  --gray-300: #e0e0e0; /* Xám nhạt vừa - border, separator */
+  --gray-400: #bdbdbd; /* Xám trung bình - border đậm, disabled text */
+  --gray-500: #9e9e9e; /* Xám - icon, placeholder text */
+  --gray-600: #757575; /* Xám đậm - text phụ, caption */
+  --gray-700: #616161; /* Xám rất đậm - text secondary */
+  --gray-800: #424242; /* Xám tối - text heading */
+  --gray-900: #212121; /* Gần đen - text chính, body text */
+  --black: #000000; /* Đen thuần - text đặc biệt quan trọng */
+
+  /* ==================== MÀU TRẠNG THÁI CHÍNH ==================== */
+  /* Màu cho các trạng thái và thông báo */
+
+  /* Xanh lá - Thành công / Đạt / Điểm cao */
+  --success-50: #e8f5e9; /* Xanh lá siêu nhạt - nền thông báo thành công */
+  --success-100: #c8e6c9; /* Xanh lá rất nhạt - badge success */
+  --success-200: #a5d6a7; /* Xanh lá nhạt */
+  --success-300: #81c784; /* Xanh lá nhạt vừa */
+  --success-400: #66bb6a; /* Xanh lá trung bình */
+  --success-500: #4caf50; /* Xanh lá chính - điểm đạt, thành công */
+  --success-600: #43a047; /* Xanh lá đậm - hover success */
+  --success-700: #388e3c; /* Xanh lá đậm hơn */
+  --success-800: #2e7d32; /* Xanh lá rất đậm */
+  --success-900: #1b5e20; /* Xanh lá tối - text success đậm */
+
+  /* Vàng cam - Cảnh báo / Chờ xử lý */
+  --warning-50: #fff3e0; /* Vàng cam siêu nhạt - nền cảnh báo */
+  --warning-100: #ffe0b2; /* Vàng cam rất nhạt */
+  --warning-200: #ffcc80; /* Vàng cam nhạt */
+  --warning-300: #ffb74d; /* Vàng cam nhạt vừa */
+  --warning-400: #ffa726; /* Vàng cam trung bình */
+  --warning-500: #ff9800; /* Vàng cam chính - warning, pending */
+  --warning-600: #fb8c00; /* Vàng cam đậm */
+  --warning-700: #f57c00; /* Vàng cam đậm hơn */
+  --warning-800: #ef6c00; /* Vàng cam rất đậm */
+  --warning-900: #e65100; /* Vàng cam tối */
+
+  /* Đỏ - Lỗi / Không đạt / Điểm thấp */
+  --danger-50: #ffebee; /* Đỏ siêu nhạt - nền lỗi */
+  --danger-100: #ffcdd2; /* Đỏ rất nhạt */
+  --danger-200: #ef9a9a; /* Đỏ nhạt */
+  --danger-300: #e57373; /* Đỏ nhạt vừa */
+  --danger-400: #ef5350; /* Đỏ trung bình */
+  --danger-500: #f44336; /* Đỏ chính - lỗi, không đạt, điểm kém */
+  --danger-600: #e53935; /* Đỏ đậm */
+  --danger-700: #d32f2f; /* Đỏ đậm hơn */
+  --danger-800: #c62828; /* Đỏ rất đậm */
+  --danger-900: #b71c1c; /* Đỏ tối */
+
+  /* Xanh dương nhạt - Thông tin / Info */
+  --info-50: #e1f5fe; /* Xanh nước biển siêu nhạt - nền thông tin */
+  --info-100: #b3e5fc; /* Xanh nước biển rất nhạt */
+  --info-200: #81d4fa; /* Xanh nước biển nhạt */
+  --info-300: #4fc3f7; /* Xanh nước biển nhạt vừa */
+  --info-400: #29b6f6; /* Xanh nước biển trung bình */
+  --info-500: #03a9f4; /* Xanh nước biển chính - thông tin, gợi ý */
+  --info-600: #039be5; /* Xanh nước biển đậm */
+  --info-700: #0288d1; /* Xanh nước biển đậm hơn */
+  --info-800: #0277bd; /* Xanh nước biển rất đậm */
+  --info-900: #01579b; /* Xanh nước biển tối */
+
+  /* ==================== MÀU PHỤ BỔ SUNG ==================== */
+  /* Các màu phụ để làm phong phú giao diện */
+
+  /* Tím - Dùng cho tính năng đặc biệt, premium */
+  --purple-50: #f3e5f5;
+  --purple-100: #e1bee7;
+  --purple-200: #ce93d8;
+  --purple-300: #ba68c8;
+  --purple-400: #ab47bc;
+  --purple-500: #9c27b0; /* Tím chính - tính năng premium, đặc biệt */
+  --purple-600: #8e24aa;
+  --purple-700: #7b1fa2;
+  --purple-800: #6a1b9a;
+  --purple-900: #4a148c;
+
+  /* Hồng - Dùng cho nổi bật, tag quan trọng */
+  --pink-50: #fce4ec;
+  --pink-100: #f8bbd0;
+  --pink-200: #f48fb1;
+  --pink-300: #f06292;
+  --pink-400: #ec407a;
+  --pink-500: #e91e63; /* Hồng chính - highlight, tag quan trọng */
+  --pink-600: #d81b60;
+  --pink-700: #c2185b;
+  --pink-800: #ad1457;
+  --pink-900: #880e4f;
+
+  /* Xanh lục đậm (Teal) - Dùng cho thống kê, biểu đồ */
+  --teal-50: #e0f2f1;
+  --teal-100: #b2dfdb;
+  --teal-200: #80cbc4;
+  --teal-300: #4db6ac;
+  --teal-400: #26a69a;
+  --teal-500: #009688; /* Xanh lục chính - thống kê, chart */
+  --teal-600: #00897b;
+  --teal-700: #00796b;
+  --teal-800: #00695c;
+  --teal-900: #004d40;
+
+  /* Cam đậm - Dùng cho call-to-action phụ */
+  --orange-50: #fff3e0;
+  --orange-100: #ffe0b2;
+  --orange-200: #ffcc80;
+  --orange-300: #ffb74d;
+  --orange-400: #ffa726;
+  --orange-500: #ff9800; /* Cam chính - CTA phụ, accent */
+  --orange-600: #fb8c00;
+  --orange-700: #f57c00;
+  --orange-800: #ef6c00;
+  --orange-900: #e65100;
+
+  /* Xanh dương đậm (Indigo) - Dùng cho header, navigation */
+  --indigo-50: #e8eaf6;
+  --indigo-100: #c5cae9;
+  --indigo-200: #9fa8da;
+  --indigo-300: #7986cb;
+  --indigo-400: #5c6bc0;
+  --indigo-500: #3f51b5; /* Xanh dương đậm - header, nav */
+  --indigo-600: #3949ab;
+  --indigo-700: #303f9f;
+  --indigo-800: #283593;
+  --indigo-900: #1a237e;
+
+  /* Xanh lá vàng (Lime) - Dùng cho điểm nổi bật */
+  --lime-50: #f9fbe7;
+  --lime-100: #f0f4c3;
+  --lime-200: #e6ee9c;
+  --lime-300: #dce775;
+  --lime-400: #d4e157;
+  --lime-500: #cddc39; /* Xanh lá vàng - highlight nhẹ */
+  --lime-600: #c0ca33;
+  --lime-700: #afb42b;
+  --lime-800: #9e9d24;
+  --lime-900: #827717;
+
+  /* Lục lam (Cyan) - Dùng cho link phụ, accent */
+  --cyan-50: #e0f7fa;
+  --cyan-100: #b2ebf2;
+  --cyan-200: #80deea;
+  --cyan-300: #4dd0e1;
+  --cyan-400: #26c6da;
+  --cyan-500: #00bcd4; /* Lục lam - link phụ, accent */
+  --cyan-600: #00acc1;
+  --cyan-700: #0097a7;
+  --cyan-800: #00838f;
+  --cyan-900: #006064;
+
+  /* ==================== MÀU CHO ĐIỂM SỐ HỌC TẬP ==================== */
+  /* Màu phân loại theo điểm số */
+  --score-excellent: #4caf50; /* Xanh lá - Điểm xuất sắc (9-10) */
+  --score-excellent-bg: #e8f5e9; /* Nền cho điểm xuất sắc */
+
+  --score-good: #8bc34a; /* Xanh lá nhạt - Điểm giỏi (8-8.9) */
+  --score-good-bg: #f1f8e9; /* Nền cho điểm giỏi */
+
+  --score-fairly-good: #03a9f4; /* Xanh dương - Điểm khá (7-7.9) */
+  --score-fairly-good-bg: #e1f5fe; /* Nền cho điểm khá */
+
+  --score-average: #ff9800; /* Cam - Điểm trung bình (5-6.9) */
+  --score-average-bg: #fff3e0; /* Nền cho điểm trung bình */
+
+  --score-weak: #f44336; /* Đỏ - Điểm yếu (<5) */
+  --score-weak-bg: #ffebee; /* Nền cho điểm yếu */
+
+  --score-not-yet: #9e9e9e; /* Xám - Chưa có điểm */
+  --score-not-yet-bg: #f5f5f5; /* Nền cho chưa có điểm */
+
+  /* ==================== MÀU CHO MÔN HỌC ==================== */
+  /* Mỗi môn học có màu riêng để phân biệt trực quan */
+  --subject-math: #2196f3; /* Xanh dương - Toán học */
+  --subject-physics: #9c27b0; /* Tím - Vật lý */
+  --subject-chemistry: #ff9800; /* Cam - Hóa học */
+  --subject-biology: #4caf50; /* Xanh lá - Sinh học */
+  --subject-literature: #e91e63; /* Hồng - Ngữ văn */
+  --subject-english: #00bcd4; /* Xanh lam - Tiếng Anh */
+  --subject-history: #795548; /* Nâu - Lịch sử */
+  --subject-geography: #009688; /* Xanh lục - Địa lý */
+  --subject-civic: #ff5722; /* Đỏ cam - GDCD */
+  --subject-informatics: #607d8b; /* Xám xanh - Tin học */
+
+  /* ==================== GRADIENT (DỐC MÀU) ==================== */
+  /* Các gradient đẹp cho header, card đặc biệt */
+  /* Gradient là hiệu ứng chuyển màu mượt mà từ màu này sang màu khác. Tạo cảm giác hiện đại, bắt mắt cho giao diện. */
+  /* - 135deg: Góc nghiêng của gradient (0° = từ dưới lên, 90° = từ trái sang phải, 135° = chéo) */
+  /* - #667eea 0%: Màu bắt đầu tại vị trí 0% */
+  /* - #764ba2 100%: Màu kết thúc tại vị trí 100% */
+  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-blue: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+  --gradient-success: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
+  --gradient-warning: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+  --gradient-danger: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+  --gradient-ocean: linear-gradient(135deg, #2196f3 0%, #00bcd4 100%);
+  --gradient-sunset: linear-gradient(135deg, #ff9800 0%, #f44336 100%);
+  --gradient-purple: linear-gradient(135deg, #9c27b0 0%, #e91e63 100%);
+  --gradient-fresh: linear-gradient(135deg, #4caf50 0%, #8bc34a 100%);
+  --gradient-royal: linear-gradient(135deg, #3f51b5 0%, #2196f3 100%);
+
+  /* ==================== SHADOW (BÓNG ĐỔ) ==================== */
+  /* Các mức độ bóng đổ cho depth */
+  /* Shadow (bóng đổ) tạo chiều sâu (depth) cho giao diện, giúp phân tầng các element, làm cho UI trông chuyên nghiệp và có không gian 3D. */
+  /* box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+                 ↓  ↓   ↓    ↓          ↓
+                 X  Y  Blur Spread    Color 
+  - X (0): Dịch ngang (trái/phải)
+  - Y (4px): Dịch dọc (lên/xuống) - số dương = xuống dưới
+  - Blur (6px): Độ mờ của bóng - càng lớn càng mờ
+  - Spread (-1px): Độ lan của bóng - âm = co lại, dương = giãn ra
+  - Color: Màu sắc của bóng (thường dùng rgba để điều chỉnh độ trong suốt)
+  */
+
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-md:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl:
+    0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+
+  /* Bóng đổ có màu cho hiệu ứng đặc biệt */
+  --shadow-primary: 0 4px 14px 0 rgba(33, 150, 243, 0.39);
+  --shadow-success: 0 4px 14px 0 rgba(76, 175, 80, 0.39);
+  --shadow-warning: 0 4px 14px 0 rgba(255, 152, 0, 0.39);
+  --shadow-danger: 0 4px 14px 0 rgba(244, 67, 54, 0.39);
+
+  /* ==================== BORDER RADIUS (BO TRÒN) ==================== */
+  --radius-xs: 2px; /* Bo góc rất nhỏ - input nhỏ */
+  --radius-sm: 4px; /* Bo góc nhỏ - button nhỏ */
+  --radius-md: 6px; /* Bo góc trung bình - button, input */
+  --radius-lg: 8px; /* Bo góc lớn - card */
+  --radius-xl: 12px; /* Bo góc rất lớn - card lớn */
+  --radius-2xl: 16px; /* Bo góc cực lớn - modal */
+  --radius-3xl: 24px; /* Bo góc siêu lớn - container đặc biệt */
+  --radius-full: 9999px; /* Bo tròn hoàn toàn - avatar, badge tròn */
+
+  /* ==================== FONT SIZE (KÍCH THƯỚC CHỮ) ==================== */
+  --text-xs: 12px; /* Chữ rất nhỏ - caption, note */
+  --text-sm: 14px; /* Chữ nhỏ - text phụ */
+  --text-base: 16px; /* Chữ cơ bản - body text */
+  --text-lg: 18px; /* Chữ lớn - subtitle */
+  --text-xl: 20px; /* Chữ rất lớn - heading nhỏ */
+  --text-2xl: 24px; /* Chữ cực lớn - heading */
+  --text-3xl: 30px; /* Chữ siêu lớn - title */
+  --text-4xl: 36px; /* Chữ khổng lồ - hero title */
+  --text-5xl: 48px; /* Chữ cực khổng lồ - display */
+
+  /* ==================== FONT WEIGHT (ĐỘ ĐẬM CHỮ) ==================== */
+  --font-thin: 100;
+  --font-light: 300;
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+  --font-black: 900;
+
+  /* ==================== SPACING (KHOẢNG CÁCH) ==================== */
+  --spacing-xs: 4px; /* Khoảng cách rất nhỏ */
+  --spacing-sm: 8px; /* Khoảng cách nhỏ */
+  --spacing-md: 12px; /* Khoảng cách trung bình */
+  --spacing-lg: 16px; /* Khoảng cách lớn */
+  --spacing-xl: 24px; /* Khoảng cách rất lớn */
+  --spacing-2xl: 32px; /* Khoảng cách cực lớn */
+  --spacing-3xl: 48px; /* Khoảng cách siêu lớn */
+  --spacing-4xl: 64px; /* Khoảng cách khổng lồ */
+
+  /* ==================== Z-INDEX (LỚP CHỒNG) ==================== */
+  --z-dropdown: 1000; /* Dropdown menu */
+  --z-sticky: 1020; /* Sticky header */
+  --z-fixed: 1030; /* Fixed elements */
+  --z-modal-backdrop: 1040; /* Modal backdrop */
+  --z-modal: 1050; /* Modal dialog */
+  --z-popover: 1060; /* Popover, tooltip */
+  --z-toast: 1070; /* Toast notification */
+
+  /* ==================== TRANSITION (HIỆU ỨNG CHUYỂN) ==================== */
+  /* Transition tạo hiệu ứng chuyển động mượt mà khi các thuộc tính CSS thay đổi (màu sắc, kích thước, vị trí...). */
+  /* transition: 250ms ease-in-out;
+                  ↓         ↓
+              Thời gian Easing function 
+  - Thời gian (250ms): Độ dài của animation
+  - 150ms = Rất nhanh (micro-interaction)
+  - 250ms = Chuẩn (phổ biến nhất)
+  - 350ms = Chậm (element lớn)
+  - 500ms = Rất chậm (animation đặc biệt)
+  * Easing function (ease-in-out):
+  - ease-in-out: Chậm ở đầu và cuối, nhanh ở giữa (mượt nhất)
+  - ease-in: Chậm ở đầu, nhanh ở cuối
+  - ease-out: Nhanh ở đầu, chậm ở cuối
+  - linear: Tốc độ đều*/
+  --transition-fast: 150ms ease-in-out; /* Chuyển nhanh - hover nhỏ */
+  --transition-base: 250ms ease-in-out; /* Chuyển cơ bản - button, link */
+  --transition-slow: 350ms ease-in-out; /* Chuyển chậm - modal, dropdown */
+  --transition-slower: 500ms ease-in-out; /* Chuyển rất chậm - animation lớn */
+
+  /* ==================== OPACITY (ĐỘ MỜ) ==================== */
+  /* Opacity điều chỉnh độ trong suốt của element. Giá trị từ 0 (hoàn toàn trong suốt) đến 1 (hoàn toàn đục). */
+  /* 
+  - 0: Hoàn toàn trong suốt (invisible)
+  - 0.1 - 0.3: Rất nhạt (watermark, subtle overlay)
+  - 0.4 - 0.5: Disabled state, placeholder
+  - 0.6 - 0.7: Overlay, secondary elements
+  - 0.8 - 0.9: Hover state
+  - 1: Hoàn toàn đục (normal) */
+  --opacity-disabled: 0.5; /* Độ mờ khi disabled */
+  --opacity-hover: 0.8; /* Độ mờ khi hover */
+  --opacity-overlay: 0.6; /* Độ mờ overlay */
+  --opacity-backdrop: 0.4; /* Độ mờ backdrop */
+
+  /* ==================== BORDER WIDTH (ĐỘ DÀY VIỀN) ==================== */
+  --border-thin: 1px; /* Viền mỏng */
+  --border-medium: 2px; /* Viền trung bình */
+  --border-thick: 3px; /* Viền dày */
+  --border-bold: 4px; /* Viền đậm */
+
+  /* ==================== MÀU ĐẶC BIỆT CHO TÍNH NĂNG ==================== */
+  /* Màu cho các tính năng đặc thù của trang tra cứu điểm */
+  --color-school-year: #3f51b5; /* Màu cho năm học */
+  --color-semester: #00bcd4; /* Màu cho học kỳ */
+  --color-exam: #9c27b0; /* Màu cho kỳ thi */
+  --color-student: #2196f3; /* Màu cho học sinh */
+  --color-class: #4caf50; /* Màu cho lớp học */
+  --color-ranking: #ff9800; /* Màu cho xếp hạng */
+  --color-certificate: #e91e63; /* Màu cho bằng khen */
+  --color-statistics: #009688; /* Màu cho thống kê */
+  --color-comparison: #795548; /* Màu cho so sánh */
+  --color-trending-up: #4caf50; /* Màu cho xu hướng tăng */
+  --color-trending-down: #f44336; /* Màu cho xu hướng giảm */
+  --color-new-badge: #ff5722; /* Màu cho badge mới */
+  --color-hot-badge: #ff9800; /* Màu cho badge hot */
+  --color-verified: #2196f3; /* Màu cho đã xác thực */
+  --color-pending: #ff9800; /* Màu cho đang chờ */
+  --color-completed: #4caf50; /* Màu cho hoàn thành */
+}
+
+body {
+  font-family: "Open Sans", sans-serif;
+  font-weight: 500;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+ol,
+ul,
+li {
+  list-style: none;
+}
+
+a {
+  color: unset;
+  text-decoration: none;
+}
+
+#nav-header {
+  background: var(--gradient-ocean);
+}
+#nav-header .nav-container {
+  box-shadow: var(--shadow-sm);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+#nav-header .nav-container .img-logo {
+  padding: 15px 7px;
+  margin-left: 12px;
+  border-radius: 1000000000000000000000000000px;
+  border: 1px solid rgb(227, 227, 227);
+}
+
+#nav-header .nav-container .img-logo:hover {
+  cursor: pointer;
+  color: #000000;
+  background-color: rgb(227, 227, 227);
+  text-decoration: none;
+}
+
+#nav-header .nav-container .logo {
+  width: 50px;
+}
+#nav-header .nav-container .feature {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-weight: 600;
+}
+
+#nav-header .nav-container li:hover {
+  color: rgba(151, 180, 241, 0.756);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+#nav-header .nav-container .LoginRegister {
+  display: flex;
+  gap: 20px;
+}
+
+.LoginRegister {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.user-wrapper {
+  position: relative;
+}
+
+.nav-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  object-fit: cover;
+}
+
+.nav-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  width: 220px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+  display: none;
+}
+
+.nav-dropdown.show {
+  display: block;
+}
+
+.dropdown-header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.dropdown-avatar {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+}
+
+#nav-name {
+  font-weight: bold;
+}
+
+#nav-email {
+  font-size: 13px;
+  color: gray;
+}
+
+.nav-dropdown button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.nav-dropdown button:hover {
+  background: #f2f2f2;
+}

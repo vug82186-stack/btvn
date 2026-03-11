@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <link rel="stylesheet" href="style.css" />
+
+    <script type="module" src="firebaseConfig.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav id="nav-header">
+        <ul class="nav-container">
+          <li class="img-logo">
+            <a href="index.html"><p>LOGO</p></a>
+          </li>
+          <div class="feature">
+            <li><a href="#">Giới thiệu</a></li>
+            <li><a href="profile.html">Profile</a></li>
+          </div>
+          <div class="LoginRegister">
+            <li id="guest-login">
+              <a href="login.html">Đăng nhập</a>
+            </li>
+            <li id="guest-register">
+              <a href="register.html">Đăng ký</a>
+            </li>
+            <li id="user-area" style="display: none">
+              <div class="user-wrapper">
+                <img
+                  id="nav-avatar"
+                  class="nav-avatar"
+                  src="https://i.imgur.com/6VBx3io.png"
+                />
+                <div id="nav-dropdown" class="nav-dropdown">
+                  <div class="dropdown-header">
+                    <img
+                      id="dropdown-avatar"
+                      class="dropdown-avatar"
+                      src="https://i.imgur.com/6VBx3io.png"
+                    />
+                    <div>
+                      <div id="nav-name"></div>
+                      <div id="nav-email"></div>
+                    </div>
+                  </div>
+                  <hr />
+                  <button id="logout-btn">Đăng xuất</button>
+                </div>
+              </div>
+            </li>
+          </div>
+        </ul>
+      </nav>
+    </header>
+    <script type="module" src="user.js"></script>
+  </body>
+</html>
